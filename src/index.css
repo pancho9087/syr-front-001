@@ -1,0 +1,381 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: #0b0e12;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #0b0e12;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+.solid-header {
+  border-bottom: 1px solid rgb(255 255 255 / 8%);
+  background: #0e1116;
+}
+
+.hero-space::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 9rem;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgb(11 14 18 / 85%));
+}
+
+.spatial-grid {
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgb(255 255 255 / 6%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 5%) 1px, transparent 1px);
+  background-size:
+    48px 48px,
+    48px 48px;
+}
+
+.spatial-surface {
+  position: relative;
+  overflow: hidden;
+  background: #f4f5f6;
+}
+
+.spatial-surface::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgb(15 23 42 / 5%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(15 23 42 / 4%) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(180deg, transparent, #000 18%, #000 82%, transparent);
+}
+
+.spatial-surface > * {
+  position: relative;
+  z-index: 1;
+}
+
+.spatial-surface-muted {
+  background: #f6f7f8;
+}
+
+.spatial-band {
+  background: #12161c;
+}
+
+.spatial-dark {
+  background: #10141a;
+}
+
+.solid-pill,
+.solid-stat,
+.solid-button,
+.solid-contact-row {
+  border: 1px solid rgb(249 115 22 / 32%);
+  background: #14110d;
+}
+
+.solid-button:hover {
+  border-color: #f97316;
+  background: #1d1710;
+  color: #fdba74;
+}
+
+.partner-strip {
+  border: 1px solid rgb(249 115 22 / 28%);
+  background: rgb(15 13 10 / 88%);
+}
+
+.partner-mark {
+  display: inline-flex;
+  min-height: 2.3rem;
+  align-items: center;
+  border: 1px solid rgb(148 163 184 / 18%);
+  background: rgb(18 22 28 / 86%);
+  color: #e2e8f0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.partner-mark--logo {
+  background: #ffffff;
+  border-color: rgb(148 163 184 / 35%);
+}
+
+.partner-mark--logo {
+  justify-content: center;
+}
+
+.partner-mark--logo img {
+  display: block;
+  width: 9rem;
+  height: 2.6rem;
+  object-fit: contain;
+}
+
+.partner-mark--logo img[src*="bs.png"] {
+  height: 3.4rem;
+}
+
+.solid-panel-light,
+.solid-form,
+.solid-button-light,
+.solid-chip-light {
+  border: 1px solid rgb(15 23 42 / 12%);
+  background: #ffffff;
+}
+
+.solid-form {
+  background: #ffffff;
+}
+
+.brand-mark {
+  background: #f97316;
+}
+
+.primary-button,
+.floating-action {
+  background: #f97316;
+}
+
+.primary-button:hover,
+.floating-action:hover {
+  background: #fb8b3c;
+}
+
+.premium-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgb(15 23 42 / 11%);
+  background: #ffffff;
+}
+
+.premium-card::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  content: "";
+  background: #f97316;
+}
+
+.premium-card:hover {
+  border-color: rgb(249 115 22 / 45%);
+}
+
+.index-mark {
+  background: #12161c;
+}
+
+.secondary-button {
+  background: #12161c;
+}
+
+.secondary-button:hover {
+  background: #c05e10;
+}
+
+.primary-button-light {
+  background: #ffffff;
+  border: 1px solid rgb(249 115 22 / 40%);
+}
+
+.primary-button-light:hover {
+  background: #ffedd5;
+}
+
+.technical-chip {
+  border: 1px solid rgb(15 23 42 / 10%);
+  background: #ffffff;
+}
+
+.form-input {
+  border: 1px solid rgb(15 23 42 / 14%);
+  background: #ffffff;
+}
+
+.quote-note {
+  border: 1px solid rgb(249 115 22 / 24%);
+  background: #fdf3e7;
+}
+
+.corporate-section {
+  background: #f6f7f8;
+}
+
+.industry-row,
+.technical-panel {
+  border: 1px solid rgb(15 23 42 / 12%);
+  background: #ffffff;
+}
+
+.industry-row {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+.industry-row svg {
+  color: #c05e10;
+}
+
+.ako-section {
+  background: #f4f5f6;
+}
+
+.ako-media {
+  aspect-ratio: 1597 / 460;
+  align-self: center;
+  border: 0;
+  background: radial-gradient(circle at 50% 46%, rgb(255 255 255 / 72%), transparent 66%);
+}
+
+.ako-media img {
+  display: block;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: contrast(1.04) saturate(1.03);
+}
+
+.official-badge {
+  border: 1px solid rgb(249 115 22 / 32%);
+  background: #fdf0e2;
+  color: #9a4a10;
+}
+
+.ako-point {
+  border: 1px solid rgb(15 23 42 / 10%);
+  background: #ffffff;
+  color: #334155;
+  font-weight: 600;
+}
+
+.ako-video-carousel {
+  border: 1px solid rgb(15 23 42 / 12%);
+  background: #fafafa;
+}
+
+.video-slider {
+  border: 1px solid rgb(15 23 42 / 12%);
+  background: #ffffff;
+}
+
+.brand-card {
+  border: 1px solid rgb(15 23 42 / 12%);
+  background: #fafafa;
+}
+
+.brand-track {
+  display: flex;
+  transition: transform 450ms ease;
+  will-change: transform;
+}
+
+.brand-slide {
+  min-width: 100%;
+}
+
+.video-slider-track {
+  display: flex;
+  height: 100%;
+  transition: transform 420ms ease;
+  will-change: transform;
+}
+
+.video-slide {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-width: 100%;
+  background: #ffffff;
+}
+
+.ako-video-shell {
+  aspect-ratio: 16 / 9;
+  background: #0b0e12;
+}
+
+@media (min-width: 1024px) {
+  .ako-video-shell {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 20rem;
+  }
+}
+
+.ako-video-shell video {
+  display: block;
+  object-fit: contain;
+  background: #0b0e12;
+}
+
+.video-caption {
+  border-top: 1px solid rgb(15 23 42 / 10%);
+  background: #ffffff;
+  padding: 1.25rem;
+}
+
+.carousel-control {
+  border: 1px solid rgb(249 115 22 / 40%);
+  background: #fdf0e2;
+  color: #7c3c08;
+}
+
+.carousel-control:hover {
+  background: #f8dcbc;
+}
+
+.slider-dot {
+  width: 2.5rem;
+  height: 0.45rem;
+  border: 0;
+  background: #cbd5e1;
+  transition:
+    width 180ms ease,
+    background 180ms ease;
+}
+
+.slider-dot.slider-dot-active {
+  width: 3.5rem;
+  background: #f97316;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

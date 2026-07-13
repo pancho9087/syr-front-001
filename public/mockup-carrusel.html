@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maqueta — Carrusel de marcas</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, sans-serif;
+    background: linear-gradient(135deg, #ffffff 0%, #f3f7f5 50%, #e9f2ef 100%);
+    color: #0f172a;
+    min-height: 100vh;
+  }
+  .mock-note {
+    background: #0f172a; color: #a7f3d0; text-align: center;
+    padding: 8px 16px; font-size: 13px; letter-spacing: 0.08em;
+  }
+  .carousel { position: relative; overflow: hidden; }
+  .track { display: flex; transition: transform 450ms ease; }
+  .slide { min-width: 100%; padding: 56px 64px 72px; }
+
+  .grid { display: grid; grid-template-columns: 1fr 0.95fr; gap: 40px; max-width: 1280px; margin: 0 auto; align-items: stretch; }
+  @media (max-width: 1023px) { .grid { grid-template-columns: 1fr; } .slide { padding: 40px 20px 64px; } }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid rgb(16 185 129 / 35%); border-radius: 8px;
+    background: #e8f7f1; color: #065f46;
+    padding: 8px 12px; font-size: 13px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.18em;
+  }
+  h2 { margin-top: 20px; font-size: 34px; line-height: 1.2; font-weight: 600; color: #020617; }
+  .desc { margin-top: 20px; font-size: 16px; line-height: 1.75; color: #475569; max-width: 60ch; }
+
+  .media {
+    margin-top: 28px; border-radius: 8px; padding: 18px;
+    background: radial-gradient(circle at 50% 46%, rgb(255 255 255 / 85%), transparent 70%), linear-gradient(135deg, rgb(236 253 245 / 55%), rgb(248 250 252 / 0%));
+    display: grid; place-items: center; min-height: 150px;
+  }
+  .media img { max-width: 100%; max-height: 160px; object-fit: contain; }
+  .media .logo-big { max-height: 110px; }
+
+  .points { margin-top: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 639px) { .points { grid-template-columns: 1fr; } }
+  .point {
+    display: flex; align-items: center; gap: 12px; padding: 14px;
+    border: 1px solid rgb(15 23 42 / 9%); border-radius: 8px; background: #fff;
+    font-weight: 600; font-size: 14.5px; color: #334155;
+    box-shadow: 0 10px 24px rgb(15 23 42 / 6%);
+  }
+  .point::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #059669; flex-shrink: 0; }
+
+  .panel {
+    border: 1px solid rgb(15 23 42 / 10%); border-radius: 8px;
+    background: linear-gradient(145deg, #ffffff, #f4f8f6);
+    box-shadow: 0 22px 50px rgb(15 23 42 / 10%), inset 0 1px 0 rgb(255 255 255 / 95%);
+    padding: 24px; display: flex; flex-direction: column;
+  }
+  .panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .panel-head img { height: 36px; width: auto; }
+  .shell {
+    flex: 1; min-height: 320px; border-radius: 8px; background: #020617;
+    display: grid; place-items: center; overflow: hidden;
+  }
+  .shell video { width: 100%; height: 100%; object-fit: contain; }
+  .shell .placeholder { color: #64748b; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; text-align: center; padding: 20px; }
+  .shell img.brand-visual { max-width: 70%; max-height: 60%; object-fit: contain; background: #fff; padding: 24px 32px; border-radius: 8px; }
+  .caption { border-top: 1px solid rgb(15 23 42 / 10%); background: linear-gradient(180deg, #ffffff, #f7faf9); padding: 18px; border-radius: 0 0 8px 8px; }
+  .caption h4 { font-size: 19px; color: #020617; }
+  .caption p { margin-top: 6px; font-size: 13.5px; color: #64748b; }
+
+  .nav {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    display: grid; place-items: center; width: 46px; height: 46px;
+    border: 1px solid rgb(16 185 129 / 40%); border-radius: 8px;
+    background: #ecfdf5; color: #065f46; cursor: pointer; font-size: 20px;
+    z-index: 5; user-select: none;
+  }
+  .nav:hover { background: #d1fae5; }
+  .nav.prev { left: 14px; }
+  .nav.next { right: 14px; }
+
+  .dots { display: flex; justify-content: center; gap: 8px; padding: 0 0 28px; }
+  .dot { width: 34px; height: 7px; border-radius: 99px; background: #cbd5e1; cursor: pointer; transition: all 200ms; }
+  .dot.active { background: #059669; width: 52px; }
+</style>
+</head>
+<body>
+  <div class="mock-note">MAQUETA — Carrusel de 8 marcas · usa las flechas o los puntos para navegar</div>
+
+  <div class="carousel">
+    <div class="nav prev" onclick="go(-1)">‹</div>
+    <div class="nav next" onclick="go(1)">›</div>
+    <div class="track" id="track"></div>
+  </div>
+  <div class="dots" id="dots"></div>
+
+<script>
+const brands = [
+  {
+    logo: "/brands/ako.png",
+    badge: "Distribuidor oficial en Chile",
+    title: "Valvulas AKO Pinch Valves para procesos industriales exigentes",
+    desc: "Somos distribuidor oficial en Chile de valvulas AKO Pinch Valves, una solucion robusta para manejo de fluidos, pulpas, solidos en suspension y aplicaciones donde se requiere cierre confiable.",
+    media: "/src/assets/img-valvulas-ako.png",
+    points: ["Control de flujo en servicios abrasivos", "Cierre elastomerico para procesos complejos", "Apoyo tecnico para seleccion y cotizacion", "Contacto directo por WhatsApp"],
+    video: "/src/assets/video-4-ako.mp4",
+    videoTitle: "AKO VMC",
+    videoCopy: "Valvulas pinch AKO serie VMC en operacion."
+  },
+  {
+    logo: "/brands/gefa.svg",
+    badge: "Marca representada",
+    title: "GEFA Processtechnik: valvulas mariposa, bola y guillotina",
+    desc: "Soluciones de primera linea en tecnologia de valvulas y filtracion para quimica, alimentos, tratamiento de aguas y energia.",
+    points: ["Valvulas mariposa y de bola", "Valvulas guillotina", "Tecnologia de filtracion", "Automatizacion de valvulas"],
+    videoTitle: "GEFA en aplicacion",
+    videoCopy: "Espacio para imagen o video de producto GEFA."
+  },
+  {
+    logo: "/brands/kieselmann.png",
+    badge: "Marca representada",
+    title: "Kieselmann: tecnologia higienica para procesos sanitarios",
+    desc: "Valvulas, conexiones e ingenieria de plantas con diseno higienico y aseptico para alimentos, bebidas y farmacia.",
+    points: ["Valvulas de asiento y mariposa", "Diseno higienico y aseptico", "Conexiones sanitarias", "Componentes para CIP/SIP"],
+    videoTitle: "Kieselmann en aplicacion",
+    videoCopy: "Espacio para imagen o video de producto Kieselmann."
+  },
+  {
+    logo: "/brands/handtmann.png",
+    badge: "Marca representada",
+    title: "Handtmann Armaturenfabrik: valvulas para alimentos y bebidas",
+    desc: "Griferia y valvulas de acero inoxidable para cerveceria, lacteos y procesos sanitarios, con la calidad del grupo Handtmann.",
+    points: ["Valvulas sanitarias", "Componentes para cerveceria", "Acero inoxidable de alta calidad", "Tradicion alemana desde 1873"],
+    videoTitle: "Handtmann en aplicacion",
+    videoCopy: "Espacio para imagen o video de producto Handtmann."
+  },
+  {
+    logo: "/brands/bs.png",
+    badge: "Marca representada",
+    title: "BS Silokomponenten: manejo de solidos a granel",
+    desc: "Componentes para silos, descarga y transporte de solidos a granel: aireadores, valvulas de seguridad y accesorios para plantas.",
+    points: ["Componentes para silos", "Ayudas de descarga", "Valvulas de seguridad para silos", "Accesorios para carga de camiones"],
+    videoTitle: "BS en aplicacion",
+    videoCopy: "Espacio para imagen o video de producto BS."
+  },
+  {
+    logo: "/brands/schley.png",
+    badge: "Marca representada",
+    title: "Schley Armaturen: fabricante de valvulas desde 1913",
+    desc: "Valvulas industriales para mineria, quimica, construccion naval e industria pesada, con mas de un siglo de experiencia.",
+    points: ["Valvulas de compuerta y globo", "Servicios severos", "Industria y construccion naval", "Fabricacion alemana"],
+    videoTitle: "Schley en aplicacion",
+    videoCopy: "Espacio para imagen o video de producto Schley."
+  },
+  {
+    logo: "/brands/miyawaki.png",
+    badge: "Marca representada",
+    title: "Miyawaki: trampas de vapor y control de condensado",
+    desc: "Trampas de vapor, valvulas reductoras de presion y equipos para eficiencia energetica en sistemas de vapor.",
+    points: ["Trampas de vapor", "Valvulas reductoras de presion", "Diagnostico de trampas", "Eficiencia energetica"],
+    videoTitle: "Miyawaki en aplicacion",
+    videoCopy: "Espacio para imagen o video de producto Miyawaki."
+  },
+  {
+    logo: "/brands/csa.png",
+    badge: "Marca representada",
+    title: "CSA: valvulas de aire y control para redes de agua",
+    desc: "Valvulas de aire, valvulas de control automaticas y proteccion contra golpe de ariete para redes de agua e industria.",
+    points: ["Valvulas de aire", "Control automatico", "Prevencion de golpe de ariete", "Redes de agua y saneamiento"],
+    videoTitle: "CSA en aplicacion",
+    videoCopy: "Espacio para imagen o video de producto CSA."
+  }
+];
+
+const track = document.getElementById("track");
+const dotsEl = document.getElementById("dots");
+let index = 0;
+
+brands.forEach((b, i) => {
+  const slide = document.createElement("div");
+  slide.className = "slide";
+  slide.innerHTML = `
+    <div class="grid">
+      <div>
+        <span class="badge">&#128737; ${b.badge}</span>
+        <h2>${b.title}</h2>
+        <p class="desc">${b.desc}</p>
+        ${b.media ? `<div class="media"><img src="${b.media}" alt=""></div>` : `<div class="media"><img class="logo-big" src="${b.logo}" alt=""></div>`}
+        <div class="points">${b.points.map(p => `<div class="point">${p}</div>`).join("")}</div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <img src="${b.logo}" alt="">
+          <span style="font-size:12px;color:#94a3b8;letter-spacing:.15em;">${i + 1} / ${brands.length}</span>
+        </div>
+        <div class="shell">
+          ${b.video
+            ? `<video src="${b.video}#t=0.1" controls playsinline preload="metadata"></video>`
+            : `<div class="placeholder">Espacio para video o<br>imagen de producto<br><img class="brand-visual" style="margin-top:18px" src="${b.logo}"></div>`}
+        </div>
+        <div class="caption">
+          <h4>${b.videoTitle}</h4>
+          <p>${b.videoCopy}</p>
+        </div>
+      </div>
+    </div>`;
+  track.appendChild(slide);
+
+  const dot = document.createElement("div");
+  dot.className = "dot" + (i === 0 ? " active" : "");
+  dot.onclick = () => show(i);
+  dotsEl.appendChild(dot);
+});
+
+function show(i) {
+  index = (i + brands.length) % brands.length;
+  track.style.transform = `translateX(-${index * 100}%)`;
+  [...dotsEl.children].forEach((d, j) => d.classList.toggle("active", j === index));
+  document.querySelectorAll("video").forEach(v => v.pause());
+}
+function go(dir) { show(index + dir); }
+</script>
+</body>
+</html>
